@@ -5,7 +5,7 @@
 
 Rules for every coding agent working in `stagger-labs/adp`.
 
-ADP is Stagger Labs' minimal code-delivery tool. This repository governs itself
+ADP (Agentic Development Platform) is Stagger Labs' minimal code-delivery tool. This repository governs itself
 through the lean process below. Its boundary was set by ADR-024 and ADR-025 in the first consumer, a private repository (summarised in `docs/decisions.md`; see `PROVENANCE.md`).
 
 ## How work is done

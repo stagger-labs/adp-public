@@ -1,11 +1,11 @@
-# ADP
+# ADP (Agentic Development Platform)
 
 ADP is a design, with working parts, for a governed delivery path for AI coding agents: a labelled GitHub Issue is meant to go in and a Pull Request with green required checks to come out. A coding agent edits a copy of the code inside a locked-down container; deterministic host code validates the change, pushes it and opens the Pull Request.
 A human merges. ADP is designed as the delivery plane beneath Paperclip, an open-source agent control plane; I plan to contribute upstream, and nothing here integrates with Paperclip yet.
 
 **This is a public snapshot** of a private working repository, exported on 2026-12-01. History starts here. The Go module path and the push-guard constant refer to the private working repository; this snapshot is for reading and for running the tests.
 
-**Status:** Second generation. The first version ran inside the product repository. This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
+**Status:** Second generation. In the first version, inside the product repository, 150 of 258 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, counted by co-authorship trailers). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
 
 Architecture, built versus target, drawn: [docs/architecture.html](docs/architecture.html) (open the file locally, or serve `/docs` with GitHub Pages). Prose: [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). The decisions behind it: [docs/decisions.md](docs/decisions.md).
 
@@ -24,9 +24,9 @@ The tests are unit and golden; in this repository the full path has not yet run 
 | Run record | One append-only JSON Lines record per attempt state | `internal/adp/runrecord` |
 | CI | A `go` job (gofmt, vet, build, `go test -race`, no third-party module) and a `secrets` job (gitleaks over every introduced commit and the tree) | `.github/workflows/ci.yml` |
 
-## What is different here
+## Design principles
 
-Design choices, each with where to read it and, where one exists, the test that proves it. Nothing here is a claim about other systems.
+Each principle has a pointer to the code and, where one exists, the test that proves it.
 
 1. **Held-start verification before the agent runs.** The agent's container is created frozen with only a protected init running; the host checks the mounts, per-attempt nonces, credential fingerprint and boundary, and releases it only after that. *Built.* Code: `scripts/adp-provider-init/main.go`, `internal/adp/providertransport/container.go`. Tests: `TestHeldInitPresentsTheHandshakeAndStartsNothingOnEOF` and `TestAWrongByteOrNonceFileRefusesTheRelease` (the init), `TestStartProtocolOrdersEveryStepBeforeTheRelease` (against a fake engine); `TestLiveHeldContainerRunsOnlyTheInitUntilReleased` runs a canary image on a real engine in CI.
 2. **The agent cannot edit its own guardrails.** The host refuses a change that touches CI, the sandbox, the init, the push guard, the change executor or `.gitleaksignore`, and refuses symlinks, nested repositories, attribute files and oversize changes. *Built.* Code: `HardDenied`, `scanWorktree` and `validate` in `internal/adp/change/change.go`. Test: `TestPrepareRefusals` covers the CI, sandbox and `.gitleaksignore` paths and the structural and size refusals; the other denied prefixes are in code only.
@@ -78,7 +78,7 @@ go test -list . ./... | grep -c '^Test'  # 139: the tests that run by default
 find . -name '*.go' | xargs cat | wc -l  # 13804
 ```
 
-2. Run the proofs from "What is different here" one by one:
+2. Run the proofs from "Design principles" one by one:
 
 ```bash
 go test -race -count=1 -run 'TestHeldInit|TestAWrongByteOrNonceFile' ./scripts/adp-provider-init/

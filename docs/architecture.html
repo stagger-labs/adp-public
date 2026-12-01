@@ -1,4 +1,4 @@
-<title>ADP Architecture</title>
+<title>ADP (Agentic Development Platform): architecture</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ code{font-size:.92em}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.hero h1{font-size:clamp(30px,3.7vw,44px);font-weight:800}
 .lede{font-size:18px;color:#cfd8ef;margin-top:14px;max-width:64ch}
 .status{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:#13306e;border-radius:999px;padding:6px 14px;font-size:14px;color:#fff}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--mag);display:inline-block}
@@ -77,7 +77,7 @@ th{text-align:left;font-weight:700;padding:8px 10px;border-bottom:2px solid var(
 td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td:first-child{font-weight:700;white-space:nowrap}
 .panel{background:var(--panel)}
-.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.road{display:grid;grid-template-columns:minmax(0,1.9fr) repeat(4,minmax(0,1fr));margin-top:8px}
 .stop{padding:0 14px 0 0}
 .stop .dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--navy);background:var(--bg);position:relative;z-index:1}
 :root[data-theme=dark] .stop .dot{border-color:#8fa6e6}
@@ -108,7 +108,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <h1>ADP: a governed software factory for AI coding agents</h1>
+      <h1>ADP (Agentic Development Platform): a governed software factory for AI coding agents</h1>
       <p class="lede">Coding agents take GitHub Issues and return Pull Requests with green checks. Deterministic code owns every step, bound and credential; agents own only the edit; one human owns the merge. Designed as the delivery plane beneath an open-source agent control plane, Paperclip.</p>
       <span class="status"><i></i>Delivery path built and CI-tested · host activation pending · solid = built, dashed = target</span>
     </div>
@@ -194,8 +194,8 @@ td:first-child{font-weight:700;white-space:nowrap}
   <div class="wrap">
     <h2>Roadmap</h2>
     <div class="road">
-      <div class="stop done"><div class="dot"></div><div class="line"></div><div><small>Done · Nov 2026</small><h3>Extract and reset</h3><p>Private repository from a 25-file seed, protected main, required checks.</p></div></div>
-      <div class="stop now"><div class="dot"></div><div class="line"></div><div><small>In progress</small><h3>Issue → green PR</h3><p>Code merged. Next: provision the host, deliver three real Issues unattended.</p></div></div>
+      <div class="stop done"><div class="dot"></div><div class="line"></div><div><small>Done · 2026</small><h3>First generation, then reset</h3><p>From July to November 2026, 150 of 258 merged pull requests in the product repository carried commits co-authored with Claude or Codex. In November 2026 the platform was reset to a 25-file seed in its own repository, with a protected main and required checks.</p></div></div>
+      <div class="stop now"><div class="dot"></div><div class="line"></div><div><small>In progress</small><h3>Host activation</h3><p>Rebuilt delivery path merged. Next: provision the host, deliver three real Issues unattended.</p></div></div>
       <div class="stop"><div class="dot"></div><div class="line"></div><div><small>Next</small><h3>Run events and Mesh</h3><p>Design first, then a read-only console over real events, with replay.</p></div></div>
       <div class="stop"><div class="dot"></div><div class="line"></div><div><small>Then</small><h3>Independent review</h3><p>An other-vendor reviewer comments on the exact head; the human merges.</p></div></div>
       <div class="stop"><div class="dot"></div><div class="line"></div><div><small>Later</small><h3>Paperclip and fallback</h3><p>The ADP plugin for Paperclip, and Claude Code ↔ Codex task continuation.</p></div></div>
@@ -210,7 +210,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 </section>
 
 <footer class="band foot">
-  <div class="wrap">Built for Axiom, an evidence-based portfolio analysis product, as its first consumer. Go, standard library only; rootless Docker; GitHub Actions; Claude Code as the first agent harness. This is a public snapshot of a private working repository; a code walkthrough is available on request. Solid means built and tested in CI; dashed means designed, not built.</div>
+  <div class="wrap">ADP (Agentic Development Platform) is built for Axiom, an evidence-based portfolio analysis product, as its first consumer. Go, standard library only; rootless Docker; GitHub Actions; Claude Code as the first agent harness. This is a public snapshot of a private working repository; a code walkthrough is available on request. Solid means built and tested in CI; dashed means designed, not built.</div>
 </footer>
 
 <script>

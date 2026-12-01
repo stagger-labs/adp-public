@@ -1,4 +1,4 @@
-# ADP roadmap
+# ADP (Agentic Development Platform) roadmap
 
 The ordered plan for ADP. It continues the roadmap epic of the Product Owner reset on 2026-11-06, which lives in the first consumer's private repository together with its full history. A roadmap entry authorizes nothing: every step still starts from its own Issue, and credentials, hosts and activation need their own Product Owner decisions.
 
@@ -24,13 +24,17 @@ differentiators.
 
 ## Steps
 
-### 0. Extract the repository — done
+### 0. First generation, then reset — done
 
-`stagger-labs/adp` is private, seeded with 25 files (ADR-025), with a
-protected `main` and the required `go` and `secrets` checks. Axiom stays a
-product repository; its ADP copy is frozen.
+From July to November 2026, 150 of 258 merged pull requests in the product
+repository carried commits co-authored with Claude or Codex. In November 2026
+the platform was reset to a 25-file seed in its own repository, with a
+protected `main` and required checks. Axiom stays a product repository; its ADP
+copy is frozen.
 
-### 1. Issue → green Pull Request, unattended — in progress
+### 1. Host activation — in progress
+
+Rebuilt delivery path merged. Next: provision the host, deliver three real Issues unattended.
 
 One host, one low-risk Issue at a time, no manual hand-offs.
 
