@@ -5,7 +5,7 @@ A human merges. ADP is designed as the delivery plane beneath Paperclip, an open
 
 **This is a public snapshot** of a private working repository, exported on 2026-12-01. History starts here. The Go module path and the push-guard constant refer to the private working repository; this snapshot is for reading and for running the tests.
 
-**Status:** Second generation. In the first version, inside the product repository, 150 of 258 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, counted by co-authorship trailers). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
+**Status:** Second generation. In the first version, inside the product repository, 149 of 258 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, counted from co-authorship trailers and the Codex author identity). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
 
 Architecture, built versus target, drawn: [docs/architecture.html](docs/architecture.html) (open the file locally, or serve `/docs` with GitHub Pages). Prose: [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). The decisions behind it: [docs/decisions.md](docs/decisions.md).
 
