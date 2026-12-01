@@ -2,7 +2,7 @@
 
 ADP is designed as a software factory for one Product Owner. A coding agent is meant to take one labelled Issue, edit code in a locked-down sandbox, and return a non-draft Pull Request with green required checks. The Product Owner merges by click.
 
-**Status:** Second generation. In the first version, inside the product repository, 150 of 258 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, counted by co-authorship trailers). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
+**Status:** Second generation. In the first version, inside the product repository, 140 of 244 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, releases excluded). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
 
 This file holds the current system, its known gaps and the target. Rules live
 in `AGENTS.md`; the ordered plan lives in `ROADMAP.md`. The records this file

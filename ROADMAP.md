@@ -26,11 +26,11 @@ differentiators.
 
 ### 0. First generation, then reset — done
 
-From July to November 2026, 150 of 258 merged pull requests in the product
-repository carried commits co-authored with Claude or Codex. In November 2026
-the platform was reset to a 25-file seed in its own repository, with a
-protected `main` and required checks. Axiom stays a product repository; its ADP
-copy is frozen.
+From July to November 2026, 140 of 244 merged pull requests in the product
+repository, releases excluded, carried commits co-authored with Claude or Codex.
+In November 2026 the platform was reset to a 25-file seed in its own
+repository, with a protected `main` and required checks. Axiom stays a product
+repository; its ADP copy is frozen.
 
 ### 1. Host activation — in progress
 

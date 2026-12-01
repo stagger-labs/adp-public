@@ -5,7 +5,7 @@ A human merges. ADP is designed as the delivery plane beneath Paperclip, an open
 
 **This is a public snapshot** of a private working repository, exported on 2026-12-01. History starts here. The Go module path and the push-guard constant refer to the private working repository; this snapshot is for reading and for running the tests.
 
-**Status:** Second generation. In the first version, inside the product repository, 150 of 258 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, counted by co-authorship trailers). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
+**Status:** Second generation. In the first version, inside the product repository, 140 of 244 merged pull requests carried commits co-authored with Claude or Codex (July to November 2026, releases excluded). This repository is its rebuilt core: the delivery path is built and covered by tests; its first run on a host is the next step.
 
 Architecture, built versus target, drawn: [docs/architecture.html](docs/architecture.html) (open the file locally, or serve `/docs` with GitHub Pages). Prose: [ARCHITECTURE.md](ARCHITECTURE.md) and [ROADMAP.md](ROADMAP.md). The decisions behind it: [docs/decisions.md](docs/decisions.md).
 
@@ -137,6 +137,8 @@ The seven planes of the target design. Built exists in code; target is designed,
 ## How this was built
 
 The decisions and the acceptance criteria are mine. The code was written with AI coding agents. The tests and the write guard are the acceptance bar: nothing counts as done unless the tests pass in CI and every push goes through the guard.
+
+**How the first-generation count is made.** The count in Status is taken from co-authorship trailers and the Codex author identity. The 14 release pull requests, which promote the development branch to `main`, are left out because they repeat commits already counted. Two of the 244 are branch-sync pull requests whose commits are also counted in other pull requests; without them the count is 138 of 242. The first Claude trailer appears on 8 July 2026, so earlier pull requests are undercounted. "Co-authored" means the agent is named as co-author of a commit.
 
 ## License
 
