@@ -117,6 +117,8 @@ its own work from GitHub.
 
 * **Provider key readable by the agent's user id (open item).** The key is staged in a tmpfs file with mode 0400 and the agent runs as the same user id; the design relies on the CLI's tool restrictions, not on file permissions. No test proves the agent's Read tool cannot reach the key path.
 * **Who may merge is governed by repository access, not by a ruleset.**
+* **Control code outside the hard-denied list.** `internal/adp/driver/`, `ghapp/`, `agentcontract/`, `provider/`, `runrecord/`, `cmd/`, `AGENTS.md`, `CLAUDE.md`, `go.mod` and `.gitignore` are not refused by the change executor; the required CI checks, the host not running the pull request's code and the human merge are what protect them.
+* **No bound on retries across runs.** An attempt that stops before the push leaves no branch and no pull request, so `pick` selects the same Issue on the next run.
 * **Not activated.** The host has no `adp` user, rootless engine or key custody
   yet, and sharing the host with Paperclip is an open decision. No real
   delivery has happened.
