@@ -1,0 +1,17 @@
+{
+  "schema_version": "adp.agent-contract/v1",
+  "handle": {
+    "task_id": "task-227-clarification",
+    "attempt_id": "attempt-1",
+    "provider_task_id": "provider-task-opaque"
+  },
+  "state": "input_required",
+  "interaction": {
+    "provider": "a2a",
+    "id": "context-opaque"
+  },
+  "event_cursor": 4,
+  "artifacts": [],
+  "submitted_at": "2026-07-18T10:55:00Z",
+  "updated_at": "2026-07-18T10:56:00Z"
+}

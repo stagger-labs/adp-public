@@ -1,0 +1,121 @@
+name: provider-host
+
+# Seeded from the first consumer's provider-hosts workflow: the
+# host-portable bounded provider execution backend. The
+# fake-engine conformance suite runs in the ordinary Go jobs; this workflow adds
+# the cross-OS vet and the live suite against a real rootless engine on Linux.
+# Hosted runners cannot run Linux containers on macOS or Windows, so those two
+# hosts' live output comes from operator hosts and is attached to the Pull
+# Request. The real provider is never contacted: the canary image stands in for
+# the CLI.
+
+on:
+  pull_request:
+    paths:
+      - "internal/adp/providertransport/**"
+      - "scripts/adp-provider-init/**"
+      - "infra/adp/provider-runtime/**"
+      - ".github/workflows/provider-host.yml"
+  push:
+    branches: [main]
+    paths:
+      - "internal/adp/providertransport/**"
+      - "scripts/adp-provider-init/**"
+      - "infra/adp/provider-runtime/**"
+      - ".github/workflows/provider-host.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-vet:
+    name: cross-vet (${{ matrix.goos }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        goos: [linux, darwin, windows]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@41dfa10bad2bb2ae585af6ee5bb4d7d973ad74ed # v5.1.0
+        with:
+          go-version: 1.26.4
+      - name: go vet (GOOS=${{ matrix.goos }})
+        run: GOOS=${{ matrix.goos }} go vet ./internal/adp/... ./scripts/adp-provider-init/...
+      - name: go vet with the live tag (GOOS=${{ matrix.goos }})
+        run: GOOS=${{ matrix.goos }} go vet -tags adp_live_host ./internal/adp/providertransport/...
+
+  linux-live:
+    name: linux-live (rootless engine)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@41dfa10bad2bb2ae585af6ee5bb4d7d973ad74ed # v5.1.0
+        with:
+          go-version: 1.26.4
+
+      - name: Delegate cgroup controllers to the user session
+        run: |
+          set -euo pipefail
+          # Ubuntu 24.04 runners restrict unprivileged user namespaces through
+          # AppArmor, which makes rootlesskit fail with "permission denied". The
+          # runner is ephemeral, so lifting the restriction affects only this job.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends uidmap dbus-user-session acl
+          sudo mkdir -p /etc/systemd/system/user@.service.d
+          printf '[Service]\nDelegate=cpu cpuset io memory pids\n' | sudo tee /etc/systemd/system/user@.service.d/delegate.conf
+          sudo systemctl daemon-reload
+          sudo loginctl enable-linger "$(id -un)"
+          sudo systemctl restart "user@$(id -u).service"
+
+      - name: Install a pinned static Docker (engine, CLI and rootless extras)
+        run: |
+          set -euo pipefail
+          base=https://download.docker.com/linux/static/stable/x86_64
+          dest="${HOME}/.local/docker"
+          mkdir -p "${dest}"
+          fetch() {
+            curl -fsSL "${base}/$1" -o "/tmp/$1"
+            echo "$2  /tmp/$1" | sha256sum --check --strict
+            tar -xzf "/tmp/$1" -C "${dest}" --strip-components=1
+          }
+          fetch docker-29.9.1.tgz c158ecc55adb3afb01bbd3539ed3b997d20c26dbdc418080506cc1bf5243ff57
+          fetch docker-rootless-extras-29.9.1.tgz c87668896a3fced2e715324e9fb6a0634aba3e5d8408a471f6bc23dc476662af
+          echo "${dest}" >> "$GITHUB_PATH"
+          echo "ADP_LIVE_DOCKER_CLI=${dest}/docker" >> "$GITHUB_ENV"
+
+      - name: Start a rootless engine (systemd cgroup driver)
+        run: |
+          set -euo pipefail
+          export PATH="${HOME}/.local/docker:${PATH}"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
+          dockerd-rootless-setuptool.sh install --force
+          systemctl --user start docker
+          for _ in $(seq 1 30); do
+            if DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/docker.sock" docker info >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/docker.sock" docker info --format '{{.SecurityOptions}} {{.CgroupDriver}} {{.CgroupVersion}}'
+          {
+            echo "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}"
+            echo "DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS}"
+            echo "ADP_LIVE_DOCKER_HOST=unix://${XDG_RUNTIME_DIR}/docker.sock"
+            echo "ADP_LIVE_ROOTFUL_HOST=unix:///var/run/docker.sock"
+          } >> "$GITHUB_ENV"
+
+      - name: Compute the container uid's mapped host uid
+        run: |
+          set -euo pipefail
+          start="$(grep "^$(id -un):" /etc/subuid | head -1 | cut -d: -f2)"
+          # Container uid 10001 maps to the first subordinate uid plus 10000.
+          echo "ADP_LIVE_KEY_ACL_USER=$((start + 10000))" >> "$GITHUB_ENV"
+
+      - name: Live suite (canary image stands in for the provider CLI)
+        run: go test -tags adp_live_host -run TestLive -count=1 -v ./internal/adp/providertransport/
+
+      - name: Init tests on Linux
+        run: go test -race -count=1 ./scripts/adp-provider-init/

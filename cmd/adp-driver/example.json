@@ -1,0 +1,48 @@
+{
+  "transport": {
+    "host": "linux",
+    "docker_cli_path": "/home/adp/bin/docker",
+    "docker_cli_digest": "sha256:<sha256 of that docker binary>",
+    "docker_host": "unix:///run/user/1000/docker.sock",
+    "engine_id": "<from capture>",
+    "image_id": "sha256:<pinned provider-runtime image id>",
+    "network_id": "<from capture>",
+    "provider_key_file": "/home/adp/.config/adp/provider.key",
+    "credential_fingerprint": "sha256:<from capture>",
+    "key_rotate_by": "2027-02-01T00:00:00Z",
+    "pids_limit": 256,
+    "memory_bytes": 1610612736,
+    "cpu_limit": 1.5,
+    "boundary_proof_digest": "sha256:<observe proof from capture>",
+    "implement_boundary_proof_digest": "sha256:<implement proof from capture>",
+    "tool_allowlist": ["Read", "Grep", "Glob"],
+    "observe_root": "/home/adp/observe",
+    "state_dir": "/home/adp/state",
+    "work_root": "/home/adp/work",
+    "max_output_bytes": 1048576,
+    "max_context_bytes": 131072
+  },
+  "github": {
+    "app_id": 111111,
+    "installation_id": 222222,
+    "private_key_file": "/home/adp/.config/adp/adp-orchestrator.pem",
+    "bot_name": "adp-orchestrator[bot]",
+    "bot_email": "354363490+adp-orchestrator[bot]@users.noreply.github.com"
+  },
+  "git": {
+    "git_dir": "/home/adp/mirror.git",
+    "ssh_key": "/home/adp/.config/adp/deploy_key",
+    "known_hosts": "/home/adp/.config/adp/known_hosts",
+    "max_files": 20,
+    "max_patch_bytes": 200000
+  },
+  "driver": {
+    "label": "adp-ready",
+    "topic": "adp",
+    "max_turns": 60,
+    "task_deadline": "30m",
+    "check_timeout": "30m",
+    "poll_interval": "30s"
+  },
+  "run_record": "/home/adp/state/runs.jsonl"
+}

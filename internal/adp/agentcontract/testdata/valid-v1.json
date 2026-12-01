@@ -1,0 +1,103 @@
+{
+  "descriptor": {
+    "schema_version": "adp.agent-contract/v1",
+    "adapter_id": "fake",
+    "version": "1.0.0",
+    "features": [
+      "ordered_events",
+      "cancellation",
+      "artifacts"
+    ],
+    "input_media_types": [
+      "application/vnd.adp.context-pack+json"
+    ],
+    "output_media_types": [
+      "application/vnd.adp.artifact+json"
+    ],
+    "authentication_methods": [
+      "invocation_scoped"
+    ],
+    "resume_supported": false
+  },
+  "request": {
+    "schema_version": "adp.agent-contract/v1",
+    "task_id": "task-227-architecture",
+    "workflow": {
+      "id": "issue-227",
+      "pointer": "https://github.com/stagger-labs/axiom/issues/227"
+    },
+    "role": "Implementer",
+    "inputs": [
+      {
+        "uri": "https://github.com/stagger-labs/axiom/issues/227#issuecomment-5010920043",
+        "media_type": "text/markdown"
+      }
+    ],
+    "required_features": [
+      "ordered_events",
+      "artifacts"
+    ],
+    "execution_grant": {
+      "allowed_operations": [
+        "repository_read"
+      ],
+      "workspace_roots": [
+        "C:/Projects/axiom"
+      ],
+      "network_policy": "github-read-only"
+    },
+    "budget": {
+      "max_turns": 20,
+      "max_duration_seconds": 3600
+    },
+    "deadline": "2026-07-18T12:00:00Z",
+    "idempotency_key": "issue-227:architecture:v1"
+  },
+  "observation": {
+    "snapshot": {
+      "schema_version": "adp.agent-contract/v1",
+      "handle": {
+        "task_id": "task-227-architecture",
+        "attempt_id": "attempt-1",
+        "provider_task_id": "provider-task-opaque"
+      },
+      "state": "completed",
+      "event_cursor": 2,
+      "artifacts": [
+        {
+          "id": "artifact-adr-017",
+          "revision": "1",
+          "media_type": "text/markdown",
+          "uri": "repo://docs/adr/ADR-017-adp-orchestration-runtime-and-authority-boundary.md",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "final": true
+        }
+      ],
+      "submitted_at": "2026-07-18T10:55:00Z",
+      "updated_at": "2026-07-18T10:56:00Z",
+      "completed_at": "2026-07-18T10:56:00Z"
+    },
+    "events": [
+      {
+        "cursor": 1,
+        "kind": "status",
+        "timestamp": "2026-07-18T10:55:01Z",
+        "state": "working"
+      },
+      {
+        "cursor": 2,
+        "kind": "artifact_delta",
+        "timestamp": "2026-07-18T10:56:00Z",
+        "state": "completed",
+        "artifact_delta": {
+          "id": "artifact-adr-017",
+          "revision": "1",
+          "media_type": "text/markdown",
+          "uri": "repo://docs/adr/ADR-017-adp-orchestration-runtime-and-authority-boundary.md",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "final": true
+        }
+      }
+    ]
+  }
+}

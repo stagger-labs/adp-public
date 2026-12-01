@@ -1,0 +1,8 @@
+{
+  "code": "adapter_feature_unsupported",
+  "category": "unsupported",
+  "retryable": false,
+  "safe_message": "The adapter does not support the required feature.",
+  "provider_code": "method_not_supported",
+  "diagnostic_pointer": "evidence://attempt-1/error"
+}
