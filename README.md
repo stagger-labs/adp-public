@@ -138,7 +138,7 @@ The seven planes of the target design. Built exists in code; target is designed,
 
 The decisions and the acceptance criteria are mine. The code was written with AI coding agents. The tests and the write guard are the acceptance bar: nothing counts as done unless the tests pass in CI and every push goes through the guard.
 
-**How the first-generation count is made.** The count in Status is taken from co-authorship trailers and the Codex author identity. The 14 release pull requests, which promote the development branch to `main`, are left out because they repeat commits already counted. The first Claude trailer appears on 8 July 2026, so earlier pull requests are undercounted. "Co-authored" means the agent is named as co-author of a commit.
+**How the first-generation count is made.** The count in Status is taken from co-authorship trailers and the Codex author identity. The 14 release pull requests, which promote the development branch to `main`, are left out because they repeat commits already counted. Two of the 244 are branch-sync pull requests whose commits are also counted in other pull requests; without them the count is 138 of 242. The first Claude trailer appears on 8 July 2026, so earlier pull requests are undercounted. "Co-authored" means the agent is named as co-author of a commit.
 
 ## License
 
